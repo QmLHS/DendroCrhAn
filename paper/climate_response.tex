@@ -38,10 +38,8 @@
 \author[a]{\textbf{Giacomo Colasurdo}}
 \author[a,*]{\textbf{Dario Pescini}}
 \author[a]{\textbf{Antonella Zambon}}
-\author[b]{\textbf{Rubén D. Manzanedo}}
 
 \affil[a]{Dipartimento di Statistica e Metodi Quantitativi, Università degli Studi di Milano-Bicocca, Piazza della Scienza 1, 20126 Milano, Italy}
-\affil[b]{Institute of Plant Sciences, University of Bern, Altenbergrain 21, 3013 Bern, Switzerland} 
 
 \affil[*]{Corresponding author. Email: \texttt{dario.pescini@unimib.it}}
 
@@ -132,7 +130,7 @@ In an effort to study the response of radial development to local climatic condi
 
 \begin{figure}[H]
 \centering
-\includegraphics[trim={4.8cm 0cm 0cm 2cm}, clip, width=1\textwidth]{Mappa_ITRDB.pdf}
+\includegraphics[trim={2cm 0cm 0cm 2cm}, clip, width=1\textwidth]{Mappa_ITRDB.pdf}
 \caption{Geographical location of sampling sites divided by genus \textit{Pinus} spp., \textit{Quercus} spp., and \textit{Fagus sylvatica} with Köppen-Geiger international geographical classification.}
 \label{fig:mappa}
 \end{figure}
@@ -145,7 +143,7 @@ The time interval of the study was limited to the period 1901 to 2024, a choice 
 \begin{figure}[H]
 \centering
 \makebox[\textwidth][c]{
-\includegraphics[width=1\textwidth]{frequenza_per_specie_gruppo_climatico.pdf} }
+\includegraphics[width=1\textwidth]{frequency_species_climate.pdf} }
 \caption{Sample frequency: Number of sites per genus \textit{Pinus} spp., \textit{Quercus} spp., and \textit{Fagus sylvatica} and per climate zone: arid zone (\textbf{B}), temperate zones (\textbf{C}), continental zone (\textbf{D}), and polar zone (\textbf{E}).}
 \label{fig:freq}
 \end{figure}
@@ -154,34 +152,39 @@ The time interval of the study was limited to the period 1901 to 2024, a choice 
 \centering
 \caption{Summary table of site frequencies by genus and climate zone.}
 \label{tab:numerosita}
-\begin{tabular}{lrrrr} % Ridotto a 4 colonne di dati (B, C, D, E)
-  \toprule
-  & B & C & D & E \\ 
-  \midrule
-  \textit{Fagus sylvatica}           &   0 & 130 &  20 &   8 \\ 
-  \textit{Pinus}                     &   0 &   3 &   0 &   0 \\ 
-  \textit{Pinus brutia}              &   0 &  12 &   0 &   0 \\ 
-  \textit{Pinus contorta}            &   0 &   0 &   1 &   0 \\ 
-  \textit{Pinus heldreichii}         &   0 &  28 &   1 &   0 \\ 
-  \textit{Pinus lambertiana}         &   0 &   4 &   0 &   0 \\ 
-  \textit{Pinus mugo}                &   0 &   8 &   0 &   0 \\ 
-  \textit{Pinus mugo} subsp. uncinata &   0 &  13 &   2 &   1 \\ 
-  \textit{Pinus peuce}               &   0 &   1 &   0 &   0 \\ 
-  \textit{Pinus pinaster}            &   1 &   2 &   0 &   0 \\ 
-  \textit{Pinus pinea}               &   4 & 107 &   3 &   0 \\ 
-  \textit{Pinus strobus}             &   0 &   1 &   0 &   0 \\ 
-  \textit{Pinus sylvestris}          &   4 & 156 & 157 &  30 \\ 
-  \textit{Quercus}                   &   0 &  62 &   2 &   0 \\ 
-  \textit{Quercus cerris}            &   0 &   1 &   0 &   0 \\ 
-  \textit{Quercus faginea}           &   1 &   3 &   0 &   0 \\ 
-  \textit{Quercus frainetto}         &   1 &   0 &   0 &   0 \\ 
-  \textit{Quercus hartwissiana}      &   0 &   1 &   0 &   0 \\ 
-  \textit{Quercus petraea}           &   0 &  53 &   0 &   3 \\ 
-  \textit{Quercus pubescens}         &   0 &   1 &   0 &   0 \\ 
-  \textit{Quercus robur}             &   0 &  99 &  18 &   0 \\ 
-  \textit{Quercus rubra}             &   0 &   1 &   0 &   0 \\ 
-  \textit{Quercus suber}             &   0 &   3 &   0 &   0 \\ 
-  \bottomrule
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & B & C & D & E\\
+\midrule
+ & 0 & 67 & 0 & 0\\
+Fagus sylvatica & 0 & 134 & 20 & 4\\
+Pinus brutia & 0 & 12 & 0 & 0\\
+Pinus cembra & 0 & 2 & 6 & 21\\
+Pinus contorta & 0 & 1 & 0 & 0\\
+\addlinespace
+Pinus halepensis & 0 & 8 & 0 & 0\\
+Pinus heldreichii & 0 & 22 & 2 & 0\\
+Pinus leucodermis & 0 & 3 & 1 & 0\\
+Pinus mugo & 0 & 19 & 3 & 2\\
+Pinus nigra & 0 & 104 & 10 & 0\\
+\addlinespace
+Pinus peuce & 0 & 1 & 0 & 0\\
+Pinus pinaster & 0 & 3 & 0 & 0\\
+Pinus pinea & 4 & 10 & 0 & 0\\
+Pinus strobus & 0 & 1 & 0 & 0\\
+Pinus sylvestris & 4 & 158 & 182 & 3\\
+\addlinespace
+Quercus cerris & 0 & 1 & 0 & 0\\
+Quercus faginea & 1 & 3 & 0 & 0\\
+Quercus frainetto & 0 & 1 & 0 & 0\\
+Quercus hartwissiana & 0 & 1 & 0 & 0\\
+Quercus petraea & 0 & 56 & 0 & 0\\
+\addlinespace
+Quercus pubescens & 0 & 1 & 0 & 0\\
+Quercus robur & 0 & 96 & 21 & 0\\
+Quercus rubra & 0 & 1 & 0 & 0\\
+Quercus suber & 0 & 3 & 0 & 0\\
+\bottomrule
 \end{tabular}
 \end{table}
 
