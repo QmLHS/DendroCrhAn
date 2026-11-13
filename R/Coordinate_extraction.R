@@ -154,17 +154,21 @@ ecfh <- function(file_path, lista_specie) {
     na_coercion = FALSE,
     note = "",
     stringsAsFactors = FALSE)
+
   result <- list(header = NULL, Specie = NULL, coord_X = NULL, coord_Y = NULL, report = NULL)
   header_lines <- tryCatch({
     readLines(file_path, n = 3, warn = FALSE)
   }, error = function(e) {
     warning("Cannot read file: ", file_path)
-    return(NULL)})
+    return(NULL)
+  })
 
   if (is.null(header_lines)) {
     report_line$note <- "Error read file"
     result$report <- report_line
-    return(result)}
+    return(result)
+  }
+
   header_text <- stringr::str_squish(paste(header_lines, collapse = " "))
   result$header <- header_text
   report_line$header_text <- header_text
@@ -175,46 +179,46 @@ ecfh <- function(file_path, lista_specie) {
   match_lista <- intersect(tutte_quattro, lista_specie)
   if (length(match_lista) == 1) result$Specie <- match_lista
   report_line$specie_estratta <- ifelse(is.null(result$Specie), NA, result$Specie)
-  parse_num <- function(val_str, scale = 100) {
+
+  # Parsing corretto in Base-60 per i minuti
+  parse_num <- function(val_str, is_dms = TRUE) {
     if (is.na(val_str) || val_str == "") return(NA_real_)
     cleaned_str <- gsub("[^0-9-]", "", val_str)
     val_num <- suppressWarnings(as.numeric(cleaned_str))
     if (is.na(val_num)) {
       report_line$na_coercion <<- TRUE
       report_line$note <<- paste(report_line$note, "[NA coercion su:", val_str, "]")
-      return(NA_real_)}
-    return(val_num / scale)}
+      return(NA_real_)
+    }
+    if (is_dms && abs(val_num) > 100) {
+      deg <- trunc(val_num / 100)
+      min <- abs(val_num) %% 100
+      dec <- abs(deg) + (min / 60)
+      if (deg < 0 || grepl("-", val_str)) dec <- -dec
+      return(dec)
+    } else {
+      return(val_num / 100)
+    }
+  }
 
-  # --- NUOVO PATTERN: M COMPATTO (es: "M 522701326 __") ---
-  mM <- stringr::str_match(header_text, "M\\s*([[:digit:]]{8,9})\\s+_{1,}")
-  if (!is.na(mM[1, 1])) {
-    report_line$pattern_matched <- "PATTERN M-COMPATTO"
-    raw_str <- mM[1, 2]
-    len <- nchar(raw_str)
-    raw_lon <- substr(raw_str, 1, 4)
-    raw_lat <- substr(raw_str, 5, len)
-    report_line$coord_X_raw <- raw_lon
-    report_line$coord_Y_raw <- raw_lat
-    result$coord_Y <- parse_num(raw_lat, scale = 100)
-    result$coord_X <- parse_num(raw_lon, scale = 100)
-    report_line$coord_X <- result$coord_X
-    report_line$coord_Y <- result$coord_Y
-    result$report <- report_line
-    return(result)}
-
-  # --- PATTERN 3 CORRETTO (es: "5256N00355W") ---
+  # --- PATTERN 3 (N...W Compatto - es. UK/Irlanda) ---
   m3 <- stringr::str_match(header_text, "([[:digit:]]{4})\\s*N\\s*([[:digit:]]{4,5})\\s*W")
   if (!is.na(m3[1, 1])) {
     report_line$pattern_matched <- "PATTERN 3 (N...W Compatto)"
-    report_line$coord_X_raw <- m3[1, 2]
-    report_line$coord_Y_raw <- m3[1, 3]
-    result$coord_Y <- parse_num(m3[1, 3], scale = 100)
-    lon_val <- parse_num(m3[1, 2], scale = 100)
-    result$coord_X <- if(!is.na(lon_val)) -abs(lon_val) else NA_real_
+    report_line$coord_X_raw <- m3[1, 2] # Latitudine
+    report_line$coord_Y_raw <- m3[1, 3] # Longitudine
+
+    lat_val <- parse_num(m3[1, 2], is_dms = TRUE)
+    lon_val <- parse_num(m3[1, 3], is_dms = TRUE)
+
+    result$coord_Y <- lat_val                    # Y = Latitudine
+    result$coord_X <- if(!is.na(lon_val)) -abs(lon_val) else NA_real_ # X = Longitudine (Forzata NEGATIVA per W)
+
     report_line$coord_X <- result$coord_X
     report_line$coord_Y <- result$coord_Y
     result$report <- report_line
-    return(result)}
+    return(result)
+  }
 
   # --- PATTERN 1 (M N E standard con spazi) ---
   m1 <- stringr::str_match(header_text, "(-?[[:digit:]]+)\\s*M\\s*(-?[[:digit:]]+)\\s*N?(-?[[:digit:]]+)\\s*E?")
@@ -222,8 +226,8 @@ ecfh <- function(file_path, lista_specie) {
     report_line$pattern_matched <- "PATTERN 1 (M N E)"
     report_line$coord_X_raw <- m1[1, 3]
     report_line$coord_Y_raw <- m1[1, 4]
-    result$coord_X <- parse_num(m1[1, 3], scale = 100)
-    result$coord_Y <- parse_num(m1[1, 4], scale = 100)
+    result$coord_X <- parse_num(m1[1, 3], is_dms = TRUE)
+    result$coord_Y <- parse_num(m1[1, 4], is_dms = TRUE)
     report_line$coord_X <- result$coord_X
     report_line$coord_Y <- result$coord_Y
     result$report <- report_line
@@ -235,31 +239,31 @@ ecfh <- function(file_path, lista_specie) {
     report_line$pattern_matched <- "PATTERN 4 (signed DDMM)"
     report_line$coord_X_raw <- m4[1, 2]
     report_line$coord_Y_raw <- m4[1, 3]
-    result$coord_X <- parse_num(m4[1, 2], scale = 100)
-    result$coord_Y <- parse_num(m4[1, 3], scale = 100)
+    result$coord_X <- parse_num(m4[1, 2], is_dms = TRUE)
+    result$coord_Y <- parse_num(m4[1, 3], is_dms = TRUE)
     report_line$coord_X <- result$coord_X
     report_line$coord_Y <- result$coord_Y
     result$report <- report_line
     return(result)}
 
-  # --- PATTERN 2 (decimali seguiti da _) ---
+  # --- PATTERN 2 (Decimali seguiti da _: X = Lon, Y = Lat senza inversioni) ---
   m2 <- stringr::str_match(header_text, "(-?[[:digit:]]+\\.?[[:digit:]]*)\\s+(-?[[:digit:]]+\\.?[[:digit:]]*)\\s+_{1,}")
   if (!is.na(m2[1, 1])) {
     report_line$pattern_matched <- "PATTERN 2 (decimals with _)"
-    report_line$coord_X_raw <- m2[1, 2]
-    report_line$coord_Y_raw <- m2[1, 3]
-    val2 <- parse_num(m2[1, 2], scale = 1)
-    val3 <- parse_num(m2[1, 3], scale = 1)
-    if (!is.na(val2) && val2 < 1000) {
-      result$coord_X <- val3
-      result$coord_Y <- val2
-    } else {
-      result$coord_X <- val2 / 100
-      result$coord_Y <- val3 / 100}
+    report_line$coord_X_raw <- m2[1, 2] # Valore 1 -> X (Longitudine)
+    report_line$coord_Y_raw <- m2[1, 3] # Valore 2 -> Y (Latitudine)
+
+    val_x <- parse_num(m2[1, 2], is_dms = FALSE) # Spesso già decimali
+    val_y <- parse_num(m2[1, 3], is_dms = FALSE)
+
+    result$coord_X <- val_x
+    result$coord_Y <- val_y
+
     report_line$coord_X <- result$coord_X
     report_line$coord_Y <- result$coord_Y
     result$report <- report_line
-    return(result)}
+    return(result)
+  }
 
   # --- PATTERN 10 CORRETTO (Rimozione trattini, inversione X/Y e segno meno) ---
   m10 <- stringr::str_match(header_text, "(.{10})\\s+_")
@@ -273,8 +277,8 @@ ecfh <- function(file_path, lista_specie) {
     ha_trattino <- grepl("-", raw_x) || grepl("-", raw_y)
     clean_x <- gsub("-", "", raw_x)
     clean_y <- gsub("-", "", raw_y)
-    val_x <- parse_num(clean_x, scale = 100)
-    val_y <- parse_num(clean_y, scale = 100)
+    val_x <- parse_num(clean_x, is_dms = TRUE)
+    val_y <- parse_num(clean_y, is_dms = TRUE)
     if (ha_trattino && !is.na(val_y)) {
       val_y <- -abs(val_y)}
     result$coord_X <- val_x
@@ -284,8 +288,10 @@ ecfh <- function(file_path, lista_specie) {
     result$report <- report_line
     return(result)}
 
+  # (Eventuali altri pattern rimangono simili, assicurandosi di richiamare parse_num con is_dms = TRUE)
   result$report <- report_line
-  return(result)}
+  return(result)
+}
 
 #' Extract Metadata and Spatialize Master Tree-Ring Chronologies
 #'
@@ -338,70 +344,25 @@ estrai_metadati_e_master <- function(stand_validi, path_metadata, dir_file, head
     rep <- ec_res$comparison_report
     st_id_clean <- rep$stand_id[1]
 
-    # Recupero Altitudine dai metadati
     idx_meta <- which(toupper(metadata_txt$ITRDB_Code) == toupper(st_id_clean))
     rep$altitude <- if (length(idx_meta) > 0) metadata_txt$Elevation[idx_meta[1]] else NA_real_
 
-    # --- ASSEGNAZIONE PULITA E DIRETTA DI LATITUDINE E LONGITUDINE ---
-    if (header) {
-      # Caso HEADER = TRUE: priorità a Tucson (coord_X = Lat, coord_Y = Lon)
-      lat_base <- ifelse(!is.na(rep$coord_X), rep$coord_X, rep$meta_lat)
-      lon_base <- ifelse(!is.na(rep$coord_Y), rep$coord_Y, rep$meta_lon)
-    } else {
-      # Caso HEADER = FALSE: priorità ai Metadati .txt
-      lat_base <- ifelse(!is.na(rep$meta_lat), rep$meta_lat, rep$coord_X)
-      lon_base <- ifelse(!is.na(rep$meta_lon), rep$meta_lon, rep$coord_Y)
-    }
+    lon_def <- ifelse(!is.na(rep$meta_lon), rep$meta_lon, rep$coord_Y)
+    lat_def <- ifelse(!is.na(rep$meta_lat), rep$meta_lat, rep$coord_X)
 
-    # --- Controllo numeri esageratamente grandi (es. gradi senza punto decimale) ---
-    if (!is.na(lon_base) && !is.na(lat_base) && lon_base > 100 && lat_base > 100) {
-      lon_base <- lon_base / 100
-      lat_base <- lat_base / 100
-    }
+    # Assegnazione definitiva
+    rep$lat_definitiva <- lat_def
+    rep$lon_definitiva <- lon_def
 
-    # --- VERIFICA CORRISPONDENZA SEGNI ---
-    ha_X <- !is.na(rep$coord_X) && !is.na(rep$meta_lat) && !is.na(rep$diff_lat)
-    ha_Y <- !is.na(rep$coord_Y) && !is.na(rep$meta_lon) && !is.na(rep$diff_lon)
-
-    if (ha_X && rep$diff_lat > 2) {
-      lat_prov <- abs((-rep$coord_X) - rep$meta_lat)
-      if (lat_prov <= 2) {
-        rep$diff_lat <- lat_prov
-      }
-    }
-    if (ha_Y && rep$diff_lon > 2) {
-      lon_prov <- abs((-rep$coord_Y) - rep$meta_lon)
-      if (lon_prov <= 2) {
-        rep$diff_lon <- lon_prov
-      }
-    }
-    if (ha_X && ha_Y && rep$diff_lat <= 2 && rep$diff_lon <= 2) {
-      rep$correspond_coord <- TRUE
-    }
-
-    # Assegnazione definitiva delle coordinate selezionate
-    rep$lat_definitiva <- lat_base
-    rep$lon_definitiva <- lon_base
-
-    # Specie definitiva (Priorità metadati)
     rep$specie_definitiva <- ifelse(!is.na(rep$meta_species) & rep$meta_species != "",
                                     rep$meta_species, rep$specie_estratta)
     lista_report[[stand]] <- rep
-    if (i %% 100 == 0) message("Extracted Metadata : ", i, " / ", length(stand_validi), "\n")
-  }
-
-  message("End Extraction. Total Metadata : ", length(lista_report), " / ", length(stand_validi), "\n")
+    if (i %% 100 == 0) message("Extracted Metadata : ", i, " / ", length(stand_validi), "\n")}
 
   if (length(lista_report) == 0) return(list(df_coor = NULL, punti_vect = NULL))
 
-  # Unione dei report
-  df_master_totale <- if (requireNamespace("dplyr", quietly = TRUE)) {
-    dplyr::bind_rows(lista_report)
-  } else {
-    do.call(rbind, lista_report)
-  }
+  df_master_totale <- dplyr::bind_rows(lista_report)
 
-  # Filtraggio righe con coordinate valide per la spazializzazione
   df_valid_geo <- df_master_totale[!is.na(df_master_totale$lon_definitiva) &
                                      !is.na(df_master_totale$lat_definitiva), ]
 
