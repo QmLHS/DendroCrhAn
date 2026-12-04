@@ -1,0 +1,60 @@
+﻿ID_Specie,Kingdom,Phylum,Class,Category,Order,Family,Genus,Species
+PIHE,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus heldreichii
+PIHA,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus halepensis
+PIPN,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus pinea
+PICE,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus cembra
+PCAB,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Picea,Picea abies
+LADE,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Larix,Larix decidua
+PINI,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus nigra
+QUPE,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus petraea
+QUSP,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,
+ABAL,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies alba
+FASY,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Fagus,Fagus sylvatica
+QURO,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus robur
+PISY,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus sylvestris
+PILE,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus leucodermis
+ACPS,Plantae,Magnoliophyta,Angiospermae,Malvids,Sapindales,Sapindaceae,Acer,Acer pseudoplatanus
+FREX,Plantae,Magnoliophyta,Angiospermae,Lamiids,Lamiales,Oleaceae,Fraxinus,Fraxinus excelsior
+JUFO,Plantae,Pinophyta,Pinopsida,,Cupressales,Cupressaceae,Juniperus,Juniperus foetidissima
+PILA,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus lambertiana
+PISP,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,
+ABSP,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,
+PTLE,Plantae,Magnoliophyta,Angiospermae,Malvids,Sapindales,Anacardiaceae,Pistacia,Pistacia lentiscus
+PIPI,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus pinaster
+HEHE,Plantae,Magnoliophyta,Angiospermae,Campanulids,Apiales,Araliaceae,Hedera,Hedera helix
+QUCE,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus cerris
+QURU,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus rubra
+JUCO,Plantae,Pinophyta,Pinopsida,,Cupressales,Cupressaceae,Juniperus,Juniperus communis
+BESP,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Betulaceae,Betula,
+QUSU,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus suber
+ABPN,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies pinsapo
+QUFG,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus faginea
+BEPU,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Betulaceae,Betula,Betula pubescens
+CASA,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Castanea,Castanea sativa
+PIST,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus strobus
+QUPU,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus pubescens
+JUEX,Plantae,Pinophyta,Pinopsida,,Cupressales,Cupressaceae,Juniperus,Juniperus excelsa
+ABNO,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies nordmanniana
+JUSP,Plantae,Pinophyta,Pinopsida,,Cupressales,Cupressaceae,Juniperus,
+QUHA,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus hartwissiana
+ABCI,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies cilicica
+PCOM,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Picea,Picea omorika
+PIPE,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus peuce
+PIMG,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus mugo
+PIBR,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus brutia
+PIUN,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus mugo
+PIMU,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus mugo
+QUFR,Plantae,Magnoliophyta,Angiospermae,Fabids,Fagales,Fagaceae,Quercus,Quercus frainetto
+PICO,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pinus,Pinus contorta
+CDLI,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Cedrus,Cedrus libani
+CDBR,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Cedrus,Cedrus brevifolia
+PSME,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Pseudotsuga,Pseudotsuga menziesii
+TICO,Plantae,Magnoliophyta,Angiospermae,Malvids,Malvales,Malvaceae,Tilia,Tilia cordata
+ABPR,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies procera
+ABGR,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies grandis
+JUTH,Plantae,Pinophyta,Pinopsida,,Cupressales,Cupressaceae,Juniperus,Juniperus thurifera
+TABA,Plantae,Pinophyta,Pinopsida,,Cupressales,Taxaceae,Taxus,Taxus baccata
+ABCE,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies cephalonica
+ABBO,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Abies,Abies borisii-regis
+PCSI,Plantae,Pinophyta,Pinopsida,,Pinales,Pinaceae,Picea,Picea sitchensis
+PPTM,Plantae,Magnoliophyta,Angiospermae,Fabids,Malpighiales,Salicaceae,Populus,Populus tremula
