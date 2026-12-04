@@ -1,22 +1,22 @@
-# Climate response of tree radial growth to drought stress in Europe: a multi-site approach using ITRDB
+# Climate response of tree radial growth to drought stress in Europe: a multi-site approach
 
-Official repository for the paper *"Climate response of tree radial growth to drought stress in Europe: a multi-site approach using ITRDB"*.
+Official repository for the paper *"Climate response of tree radial growth to drought stress in Europe: a multi-site approach"*.
 It contains the custom R package and reproducible R Markdown scripts used for the dendroclimatic analysis presented in the manuscript.
 
 ## Repository Contents
 
-- **R Package (`DESCRIPTION`, `NAMESPACE`, `R/`, `man/`)**: Contains the core *`DendroCrhAn`* R package, providing functions and tools to reproduce the main analytical workflow described in the paper (*See below for the packagin installation*).
-- **`code/`**: Contains the full analysis in R Markdown format (*See below for external data requirements*).
+- **R Package (`DESCRIPTION`, `NAMESPACE`, `.Rbuildignore`, `R/`, `man/`)**: Contains the core *`DendroCrhAn`* R package, providing functions and tools to reproduce the main analytical workflow described in the paper (*See below for the package installation*).
+- **`code/Pipeline.Rmd`**: Contains the full analysis in R Markdown format (*See below for external data requirements*).
 - **`paper/`**: Contains the manuscript files.
 
-### File
-* `specie_tassonomia.csv`: Lookup table mapping species codes to full taxonomic names.
-* `rat.rds`: the climate zone lookup table.
+### Files
+* `code/specie_tassonomia.csv`: Lookup table mapping species codes to full taxonomic names.
+* `code/rat.rds`: The climate zone lookup table.
 ---
 
 ## External Data Requirements
 
-Due to file size and licensing, raw climatic and spatial datasets are not hosted directly in this repository. To run the R Markdown script, please obtain the following files and place them in the `[es. data/]` folder:
+Due to file size and licensing, raw climatic and spatial datasets are not hosted directly in this repository. To run the R Markdown script, please obtain the following files and place them in the `DendroCrhAn\Dati` folder:
 
 1. **Tree-ring width data (Stand files):**
    * Automatically downloaded using the dedicated script included in the code, or manually available at: `https://www.ncei.noaa.gov/pub/data/paleo/treering/measurements/europe/`.
@@ -40,3 +40,4 @@ You can install the development version of **DendroCrhAn** directly from GitHub 
 ```R
 # install.packages("remotes")
 remotes::install_github("QmLHS/DendroCrhAn")
+```
