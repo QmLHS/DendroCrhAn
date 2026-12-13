@@ -1,5 +1,0 @@
-* Monthly tree-growth variations following extreme drought were modeled across Europe.
-* Continental-scale application of distributed lag non-linear models (DLNMs) to ITRDB tree-ring data.
-* Identified season-specific legacy effects across major European tree species.
-* Fagus sylvatica shows lower drought resilience compared to co-occurring species.
-* Arid and Mediterranean ecosystems face the highest vulnerability to extreme events.
